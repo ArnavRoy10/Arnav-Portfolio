@@ -1,0 +1,129 @@
+/* ============================================================
+   Install page
+   ============================================================ */
+.install {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.install__card {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.install__qr {
+  padding: 0.9rem;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px rgba(53, 230, 255, 0.35), 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+.install__qr img {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.install__url {
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  word-break: break-all;
+}
+
+.install__body {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.install__action {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.install__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.install__hint {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  max-width: 46ch;
+  line-height: 1.7;
+}
+
+.install__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  counter-reset: step;
+}
+
+.install__steps li {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 2px solid rgba(53, 230, 255, 0.45);
+  background: rgba(9, 15, 23, 0.55);
+  padding: 1rem 1.15rem;
+  counter-increment: step;
+}
+
+.install__steps li::before {
+  content: "0" counter(step);
+  position: absolute;
+  right: 1rem;
+  top: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  color: var(--dim);
+}
+
+.install__stepTitle {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.install__steps p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.95rem;
+}
+
+.install__note {
+  font-size: 0.6rem;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  max-width: 56ch;
+}
+
+@media (max-width: 820px) {
+  .install {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .install__card {
+    max-width: 340px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}

@@ -1,0 +1,19 @@
+node_modules
+dist
+tmp_frames
+tmpframes
+data
+uploads
+.env
+.env.local
+*.log
+.DS_Store
+test-results/
+tests/results/
+tests/.tmp-server/
+
+# built by npm run build
+server/shell.html
+.tmp/
+.freebuff/
+.vercel
