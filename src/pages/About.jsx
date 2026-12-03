@@ -30,7 +30,11 @@ export default function About() {
         <div className="container about-page">
           <div className="about-page__main">
             <div className="about-page__portrait frame" data-reveal>
-              <span className="about-page__initials">{profile?.initials || "AR"}</span>
+                            {profile?.avatar ? (
+                <img className="about-page__photo" src={profile.avatar} alt={profile?.name || ""} />
+              ) : (
+                <span className="about-page__initials">{profile?.initials || "AR"}</span>
+              )}
               <span className="about-page__scan" aria-hidden="true" />
               <div className="about-page__id">
                 <span className="mono dim">Identity</span>
