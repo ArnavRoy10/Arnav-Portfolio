@@ -6,7 +6,9 @@ export default function Brand({ subtitle = "Portfolio / 2026" }) {
 
   return (
     <Link to="/" className="brand">
-      <span className="brand__mark">{profile?.initials || "AR"}</span>
+            <span className="brand__mark">
+        {profile?.avatar ? <img src={profile.avatar} alt="" /> : profile?.initials || "AR"}
+      </span>
       <span className="brand__text">
         <strong>{profile?.name || "Arnav Roy"}</strong>
         <span className="mono">{subtitle}</span>
