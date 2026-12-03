@@ -3050,3 +3050,25 @@ select.input {
     gap: 0.4rem;
   }
 }
+
+/* Profile photo (set under Admin > Profile > Portrait / avatar) */
+.brand__mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-page__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-page__portrait:has(.about-page__photo) .about-page__id {
+  background: linear-gradient(180deg, transparent, rgba(4, 6, 10, 0.85));
+}
