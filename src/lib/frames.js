@@ -313,7 +313,7 @@ export class FrameSequence {
     const time = this.ambientClock / 1000;
     // Finale: over the last stretch of the scroll the core opens into a bright,
     // breathing bloom that stays lit. `unit` keeps its size right on any screen.
-    const finale = smoothstep(0.78, 1, progress);
+    const finale = 0;
     const breathe = 0.5 + 0.5 * Math.sin(time * 1.8);
     const unit = Math.max(0.6, Math.min(width, height) / 720);
 
