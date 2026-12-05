@@ -173,7 +173,7 @@ export class FrameSequence {
 
   /** Scroll position (0 to 1) picks the frame. */
   setProgress(progress) {
-    if (this.still) return;
+   if (this.still) return;
     this.progress = Math.max(0, Math.min(1, progress));
     this.base = Math.round(this.progress * (this.count - 1));
     // Prioritise the frames around the new position.
