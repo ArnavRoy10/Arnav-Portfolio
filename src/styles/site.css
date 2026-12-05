@@ -3072,3 +3072,25 @@ select.input {
 .about-page__portrait:has(.about-page__photo) .about-page__id {
   background: linear-gradient(180deg, transparent, rgba(4, 6, 10, 0.85));
 }
+
+/* Darker, calmer background so text stays readable */
+.journey__canvas {
+  filter: brightness(1.2) saturate(1.15) contrast(1.05);
+}
+
+.journey__scrim {
+  background:
+    radial-gradient(75% 60% at 50% 48%, rgba(5, 24, 40, 0.12) 40%, rgba(5, 24, 40, 0.5) 100%),
+    linear-gradient(90deg, rgba(5, 24, 40, 0.5) 0%, rgba(5, 24, 40, 0.2) 50%, rgba(5, 24, 40, 0.1) 100%),
+    linear-gradient(180deg, rgba(5, 24, 40, 0.55) 0%, rgba(5, 24, 40, 0.1) 22%, rgba(5, 24, 40, 0.1) 70%, rgba(5, 24, 40, 0.55) 100%);
+}
+
+.journey.is-static .journey__canvas {
+  filter: brightness(1.15) saturate(1.1) contrast(1.04);
+}
+
+.journey.is-static .journey__scrim {
+  background:
+    radial-gradient(75% 60% at 50% 48%, rgba(5, 24, 40, 0.12) 40%, rgba(5, 24, 40, 0.5) 100%),
+    linear-gradient(180deg, rgba(5, 24, 40, 0.55) 0%, rgba(5, 24, 40, 0.15) 26%, rgba(5, 24, 40, 0.2) 70%, rgba(5, 24, 40, 0.55) 100%);
+}
