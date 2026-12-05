@@ -223,6 +223,7 @@ export class FrameSequence {
 
   /** Slow ambient motion for moments when the visitor is not scrolling. */
   startAmbient() {
+    return;
     if (this.ambientRaf || this.still || this.destroyed) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
