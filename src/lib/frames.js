@@ -173,4 +173,62 @@ export class FrameSequence {
 
   /** Scroll position (0 to 1) picks the frame. */
   setProgress(progress) {
-    if (this.still)
+    if (this.still) return;
+    this.progress = Math.max(0, Math.min(1, progress));
+    this.base = Math.round(this.progress * (this.count - 1));
+    // Prioritise the frames around the new position.
+    for (const offset of [0, 1, -1, 2, -2, 4, -4, 8, -8]) {
+      const index = this.base + offset;
+      if (index >= 0 && index < this.count && !this.images.has(index)) this.load(index);
+    }
+    if (this.base === this.target) return;
+    this.target = this.base;
+    this.requestDraw();
+  }
+
+  best(index) {
+    for (const offset of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6]) {
+      const candidate = index + offset;
+      if (candidate >= 0 && candidate < this.count) {
+        const image = this.images.get(candidate);
+        if (image) return image;
+      }
+    }
+    return null;
+  }
+
+  requestDraw() {
+    if (this.raf) return;
+    this.raf = requestAnimationFrame(() => {
+      this.raf = 0;
+      this.draw();
+    });
+  }
+
+  draw() {
+    if (!this.ctx || this.destroyed) return;
+    const image = this.best(this.target);
+    if (!image) return;
+    if (this.lastDrawn === this.target) return;
+    this.lastDrawn = this.target;
+
+    const { ctx, width, height, dpr } = this;
+    const imageWidth = image.naturalWidth || image.width;
+    const imageHeight = image.naturalHeight || image.height;
+    if (!imageWidth || !imageHeight) return;
+
+    const scale = Math.max(width / imageWidth, height / imageHeight);
+    const drawWidth = imageWidth * scale;
+    const drawHeight = imageHeight * scale;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+  }
+
+  dispose() {
+    this.destroyed = true;
+    window.removeEventListener("resize", this._onResize);
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.images.clear();
+    this.loading.clear();
+  }
+}
